@@ -1,0 +1,34 @@
+{{! Implementing the Handlebars Section }}
+{{#section 'head'}}
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.6; }
+        .resume-box { border: 1px solid #ccc; padding: 20px; border-radius: 5px; max-width: 600px; }
+        ul { list-style-type: square; }
+    </style>
+{{/section}}
+
+<div class="resume-box">
+    {{! Implementing the View Partial }}
+    {{> header}}
+
+    <h3>About Me</h3>
+    <p>I am a student majoring in Information Technology Management (ITM), focusing on web development.</p>
+
+    {{! Implementing the 'if' helper }}
+    {{#if isLookingForJob}}
+        <p><strong>Status:</strong> I am currently looking for internship or junior opportunities to apply my skills.</p>
+    {{/if}}
+
+    {{! Implementing the 'unless' helper }}
+    {{#unless hasWorkExperience}}
+        <p><strong>Experience:</strong> I am a beginner currently building my foundational projects, and I am eager to learn and grow in the IT industry.</p>
+    {{/unless}}
+
+    <h3>My Skills</h3>
+    <ul>
+        {{! Implementing the 'each' helper }}
+        {{#each skills}}
+            <li>{{this}}</li>
+        {{/each}}
+    </ul>
+</div>
